@@ -42,7 +42,6 @@ class HomeController extends Controller
     }
 
     // Mengubah rentang tanggal pemesanan menjadi daftar per tanggal
-    // Contoh: 10 s/d 12 Nov menjadi tanggal 10, 11, dan 12
     private function daftarJadwal($bookings)
     {
         $hasil = [];
