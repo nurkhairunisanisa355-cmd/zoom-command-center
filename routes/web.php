@@ -8,3 +8,4 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+Route::get('/booking/struk/{kode}', [BookingController::class, 'struk'])->name('booking.struk');

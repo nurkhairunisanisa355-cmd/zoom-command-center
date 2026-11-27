@@ -35,7 +35,15 @@ class BookingController extends Controller
 
         Booking::create($data);
 
-        return redirect()->route('booking.create')
-            ->with('sukses', 'Pemesanan berhasil dikirim dan menunggu verifikasi admin. Kode booking Anda: ' . $data['kode_booking']);
+       return redirect()->route('booking.struk', $data['kode_booking']);
+    }
+
+        public function struk($kode)
+    {
+        $booking = Booking::with('perangkatDaerah')
+            ->where('kode_booking', $kode)
+            ->firstOrFail();
+
+        return view('struk', compact('booking'));
     }
 }
