@@ -13,8 +13,9 @@
                 <tr>
                     <td>
                         {{ \Carbon\Carbon::parse($b->tanggal_mulai)->format('d/m/Y') }}
-                        -
-                        {{ \Carbon\Carbon::parse($b->tanggal_selesai)->format('d/m/Y') }}
+                        @if (\Carbon\Carbon::parse($b->tanggal_selesai)->ne(\Carbon\Carbon::parse($b->tanggal_mulai)))
+                            - {{ \Carbon\Carbon::parse($b->tanggal_selesai)->format('d/m/Y') }}
+                        @endif
                     </td>
                     <td>{{ substr($b->jam_mulai, 0, 5) }} - {{ substr($b->jam_selesai, 0, 5) }}</td>
                     <td>{{ $b->perangkatDaerah->nama }}</td>
@@ -22,7 +23,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="text-center">{{ $kosong }}</td>
+                    <td colspan="4" class="text-center text-muted py-4">{{ $kosong }}</td>
                 </tr>
             @endforelse
         </tbody>
