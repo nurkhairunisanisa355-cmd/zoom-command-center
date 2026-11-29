@@ -21,8 +21,10 @@
     <nav class="navbar navbar-dark bg-primary px-4">
         <span class="navbar-brand mb-0 h1">Zoom Command Center Pemko Medan</span>
         <div>
-            <a href="{{ route('booking.create') }}" class="btn btn-warning me-2">Booking Zoom</a>
-            <a href="#" class="btn btn-outline-light">Login</a>
+            <div>
+    <a href="{{ route('booking.create') }}" class="btn btn-warning me-2">Booking Zoom</a>
+    <a href="{{ route('login') }}" class="btn btn-outline-light">Login</a>
+</div>
         </div>
     </nav>
 
