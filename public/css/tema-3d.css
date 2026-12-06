@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Tema 3D Elegan - Zoom Command Center
+   Dimuat SETELAH <style> bawaan tiap halaman, sehingga hanya menambah
+   kedalaman (bayangan berlapis, kilau, bevel). Tata letak & warna tetap.
+   ========================================================================== */
+
+:root {
+    --emas-tua: #a8861b;
+    --biru-gelap: #061226;
+    --bayang-lembut: 0 1px 2px rgba(6, 18, 38, .08), 0 4px 8px rgba(6, 18, 38, .08), 0 12px 24px rgba(6, 18, 38, .10), 0 28px 48px rgba(6, 18, 38, .10);
+    --bayang-angkat: 0 2px 4px rgba(6, 18, 38, .10), 0 8px 16px rgba(6, 18, 38, .12), 0 20px 36px rgba(6, 18, 38, .14), 0 40px 64px rgba(6, 18, 38, .14);
+    --kilau-atas: inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: rgba(201, 162, 39, .35); color: #08162d; }
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+h1, h2, h3, h4, h5, h6 { letter-spacing: .005em; }
+
+/* Bilah atas */
+.navbar-atas {
+    position: relative; z-index: 20;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 45%),
+        linear-gradient(90deg, #08162d 0%, #0f2a52 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        0 2px 0 rgba(168, 134, 27, .9),
+        0 10px 24px rgba(6, 18, 38, .38),
+        0 22px 40px rgba(6, 18, 38, .18);
+}
+.navbar-atas .merek img,
+.kepala-login img,
+.brand-logo,
+.kepala-struk img {
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .35)) drop-shadow(0 8px 10px rgba(0, 0, 0, .28));
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+.navbar-atas .merek:hover img { transform: translateY(-2px) scale(1.04); }
+.navbar-atas .merek strong { text-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
+
+/* Hero: bola kaca emas & biru yang melayang pelan */
+.hero, .hero-kecil {
+    position: relative; overflow: hidden; isolation: isolate;
+    box-shadow: inset 0 -18px 30px rgba(0, 0, 0, .25), 0 12px 28px rgba(6, 18, 38, .30);
+}
+.hero > .container, .hero-kecil > .container { position: relative; z-index: 2; }
+.area-utama, .area-form { position: relative; z-index: 3; }
+.hero h1, .hero-kecil h1 {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .25), 0 3px 6px rgba(0, 0, 0, .35), 0 12px 28px rgba(0, 0, 0, .35);
+}
+.hero::before, .hero-kecil::before,
+.hero::after, .hero-kecil::after {
+    content: ""; position: absolute; border-radius: 50%; z-index: 1; pointer-events: none;
+}
+.hero::before, .hero-kecil::before {
+    width: 220px; height: 220px; right: 8%; top: -50px;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55) 0%, rgba(232, 210, 138, .55) 18%, rgba(201, 162, 39, .45) 45%, rgba(110, 85, 10, .55) 100%);
+    box-shadow: inset -14px -18px 34px rgba(0, 0, 0, .40), inset 10px 10px 26px rgba(255, 255, 255, .25), 0 30px 50px rgba(0, 0, 0, .35);
+    opacity: .92; animation: melayang 9s ease-in-out infinite;
+}
+.hero::after, .hero-kecil::after {
+    width: 120px; height: 120px; right: 24%; bottom: 14px;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55) 0%, rgba(120, 175, 255, .55) 22%, rgba(29, 78, 216, .5) 60%, rgba(8, 22, 45, .7) 100%);
+    box-shadow: inset -10px -12px 22px rgba(0, 0, 0, .40), inset 8px 8px 18px rgba(255, 255, 255, .22), 0 20px 34px rgba(0, 0, 0, .35);
+    opacity: .65; animation: melayang 11s ease-in-out -4s infinite;
+}
+.hero-kecil::before { width: 150px; height: 150px; top: -36px; }
+.hero-kecil::after { width: 80px; height: 80px; bottom: 22px; }
+@keyframes melayang {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(6deg); }
+}
+
+/* Tombol: timbul seperti kunci, menekan saat diklik */
+.btn {
+    position: relative; letter-spacing: .01em;
+    transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s, filter .18s;
+    will-change: transform;
+}
+.btn:not(.btn-link):not(:disabled):hover { transform: translateY(-2px); }
+.btn:not(.btn-link):not(:disabled):active { transform: translateY(2px); }
+
+.btn-emas, .btn-kirim, .btn-masuk,
+.btn-primary, .btn-success, .btn-danger {
+    border: 0 !important;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, .14) 100%);
+}
+.btn-emas {
+    background-color: var(--emas);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -3px 0 rgba(120, 90, 8, .45), 0 4px 0 #8c6f12, 0 10px 18px rgba(106, 82, 8, .38);
+}
+.btn-emas:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -3px 0 rgba(120, 90, 8, .45), 0 6px 0 #8c6f12, 0 16px 26px rgba(106, 82, 8, .42); }
+.btn-emas:active { box-shadow: inset 0 2px 6px rgba(80, 60, 4, .45), 0 1px 0 #8c6f12, 0 3px 6px rgba(106, 82, 8, .3); }
+
+.btn-kirim, .btn-masuk {
+    background-color: #0f2a52;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 -3px 0 rgba(0, 0, 0, .35), 0 4px 0 var(--emas-tua), 0 10px 18px rgba(6, 18, 38, .38);
+}
+.btn-kirim:hover, .btn-masuk:hover { filter: brightness(1.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .35), 0 6px 0 var(--emas-tua), 0 16px 26px rgba(6, 18, 38, .42); }
+.btn-kirim:active, .btn-masuk:active { box-shadow: inset 0 2px 8px rgba(0, 0, 0, .55), 0 1px 0 var(--emas-tua), 0 3px 6px rgba(6, 18, 38, .3); }
+
+.btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 3px 0 #0b3aa8, 0 8px 14px rgba(13, 60, 170, .30); }
+.btn-success { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 3px 0 #0f5e3a, 0 8px 14px rgba(15, 94, 58, .30); }
+.btn-danger  { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 3px 0 #8f1f2b, 0 8px 14px rgba(143, 31, 43, .30); }
+.btn-primary:active, .btn-success:active, .btn-danger:active { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), 0 1px 0 rgba(0, 0, 0, .3); }
+
+.btn-outline-light, .btn-outline-primary, .btn-outline-secondary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 3px 8px rgba(6, 18, 38, .18);
+}
+.btn-outline-light { backdrop-filter: blur(4px); background: rgba(255, 255, 255, .06); }
+.btn-outline-primary, .btn-outline-secondary { background: linear-gradient(180deg, #fff, #f1f4fa); }
+
+/* Kartu & panel */
+.kartu-panel, .kartu-form, .kartu-login, .card, .kartu-struk {
+    box-shadow: var(--kilau-atas), var(--bayang-lembut);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+}
+.kartu-panel, .kartu-form, .kartu-login {
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafd 100%);
+}
+.kartu-panel:hover, .kartu-form:hover { box-shadow: var(--kilau-atas), var(--bayang-angkat); }
+.card:hover { box-shadow: var(--kilau-atas), var(--bayang-angkat); }
+.card-header {
+    /* jangan set background di sini: latar gradien biru asli halaman harus tetap terlihat */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 3px 8px rgba(6, 18, 38, .25);
+    position: relative; z-index: 1; letter-spacing: .02em;
+}
+
+/* Kartu statistik admin */
+.card.text-bg-warning, .card.text-bg-success, .card.text-bg-danger {
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .14) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -4px 10px rgba(0, 0, 0, .15), 0 10px 20px rgba(6, 18, 38, .22), 0 26px 40px rgba(6, 18, 38, .16);
+    position: relative; overflow: hidden;
+}
+.card.text-bg-warning::after, .card.text-bg-success::after, .card.text-bg-danger::after {
+    content: ""; position: absolute; width: 120px; height: 120px; right: -34px; top: -44px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+.card.text-bg-warning .fs-2, .card.text-bg-success .fs-2, .card.text-bg-danger .fs-2 {
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .18), 0 6px 12px rgba(0, 0, 0, .22);
+}
+
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+
+/* Formulir: kolom isian terukir ke dalam */
+.form-control, .form-select {
+    background-color: #fbfcfe;
+    box-shadow: inset 0 2px 4px rgba(10, 29, 59, .08), inset 0 0 0 1px rgba(255, 255, 255, .6), 0 1px 0 rgba(255, 255, 255, .9);
+    transition: box-shadow .2s, border-color .2s, transform .2s;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #fff; transform: translateY(-1px);
+    box-shadow: inset 0 2px 4px rgba(10, 29, 59, .06), 0 0 0 .22rem rgba(201, 162, 39, .28), 0 8px 18px rgba(201, 162, 39, .18);
+}
+.input-group-text { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(168, 134, 27, .15); }
+.kartu-form, .kartu-login { position: relative; }
+.kartu-form::before, .kartu-login::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
+    background: linear-gradient(90deg, #8c6f12, #e8d28a 30%, #c9a227 55%, #f3e3a3 80%, #8c6f12);
+    border-radius: 14px 14px 0 0; box-shadow: 0 2px 6px rgba(201, 162, 39, .5);
+}
+.kartu-form, .kartu-login { border-top-color: transparent; }
+
+/* Kalender: tiap tanggal seperti ubin */
+.kalender { border-collapse: separate; border-spacing: 3px; background: #eef2f9; }
+.kalender td, .kalender th { border: 0 !important; border-radius: 8px; }
+.kalender thead th { background: transparent !important; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+.kalender td:not(:empty) {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(235, 240, 250, .9));
+    box-shadow: inset 0 1px 0 #fff, 0 2px 0 #cfd8ea, 0 4px 6px rgba(10, 29, 59, .10);
+    transition: transform .15s, box-shadow .15s;
+}
+.kalender td:not(:empty):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 4px 0 #cfd8ea, 0 10px 14px rgba(10, 29, 59, .16); }
+.kalender td.hari-approved {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .30), rgba(0, 0, 0, .16)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 0 #0f5e3a, 0 7px 10px rgba(15, 94, 58, .30) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.kalender td.hari-pending {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(0, 0, 0, .10)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 0 #b88a00, 0 7px 10px rgba(184, 138, 0, .30) !important;
+}
+.kalender td.hari-ini { outline-offset: -3px; box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(29, 78, 216, .25), 0 6px 14px rgba(29, 78, 216, .25); }
+
+/* Tabel */
+.table { box-shadow: var(--kilau-atas), var(--bayang-lembut) !important; }
+.table thead th {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(0, 0, 0, .06));
+    box-shadow: inset 0 -2px 0 rgba(168, 134, 27, .35);
+}
+.table tbody tr { transition: background-color .15s, box-shadow .15s; }
+.table tbody tr:hover > * { background-color: #fbf7e8 !important; }
+.table tbody tr:hover > *:first-child { box-shadow: inset 3px 0 0 var(--emas); }
+
+.badge {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .12));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 4px rgba(6, 18, 38, .22);
+    letter-spacing: .02em;
+}
+
+.alert { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 6px 14px rgba(6, 18, 38, .10); }
+
+.area-utama h5::after, .isi h6::after { box-shadow: 0 1px 4px rgba(201, 162, 39, .7); background: linear-gradient(90deg, #a8861b, #e8d28a); }
+
+/* Sidebar admin */
+.sidebar {
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 30%),
+        linear-gradient(180deg, #08162d 0%, #0f2a52 100%);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 6px 0 18px rgba(6, 18, 38, .30), 16px 0 36px rgba(6, 18, 38, .16);
+    z-index: 10;
+}
+.sidebar .nav-link { transition: transform .18s, background .18s, box-shadow .18s; }
+.sidebar .nav-link:hover { transform: translateX(4px); box-shadow: 0 6px 12px rgba(0, 0, 0, .25); background: linear-gradient(90deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03)); }
+.sidebar .nav-link.active {
+    background: linear-gradient(90deg, rgba(201, 162, 39, .28), rgba(201, 162, 39, .08));
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .08);
+}
+.avatar { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 4px 10px rgba(0, 0, 0, .35); }
+.topbar { position: relative; z-index: 5; box-shadow: inset 0 -1px 0 #fff, 0 6px 14px rgba(10, 29, 59, .10), 0 16px 28px rgba(10, 29, 59, .06) !important; }
+
+/* Halaman login */
+.area-login { perspective: 1200px; }
+.kartu-login { box-shadow: var(--kilau-atas), 0 2px 4px rgba(0, 0, 0, .2), 0 14px 28px rgba(0, 0, 0, .28), 0 40px 70px rgba(0, 0, 0, .38) !important; }
+.kartu-login:hover { box-shadow: var(--kilau-atas), 0 2px 4px rgba(0, 0, 0, .2), 0 18px 34px rgba(0, 0, 0, .30), 0 50px 90px rgba(0, 0, 0, .42) !important; }
+.garis-emas { background: linear-gradient(90deg, #a8861b, #f3e3a3, #a8861b) !important; box-shadow: 0 1px 6px rgba(201, 162, 39, .7); }
+
+footer { box-shadow: 0 -8px 20px rgba(6, 18, 38, .18); position: relative; }
+
+* { scrollbar-width: thin; scrollbar-color: #b9a257 transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    [data-tilt] { transform: none !important; }
+}
+
+@media print {
+    .hero::before, .hero::after, .hero-kecil::before, .hero-kecil::after { display: none !important; }
+    * { box-shadow: none !important; text-shadow: none !important; }
+}

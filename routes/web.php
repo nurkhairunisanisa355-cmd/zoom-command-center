@@ -10,7 +10,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
-Route::get('/booking/struk/{kode}', [BookingController::class, 'struk'])->name('booking.struk');
+Route::get('/booking/tiket/{kode}', [BookingController::class, 'tiket'])->name('booking.tiket');
+// Alamat lama tetap berfungsi supaya tautan struk yang sudah dibagikan tidak mati
+Route::get('/booking/struk/{kode}', [BookingController::class, 'tiket'])->name('booking.struk');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.proses');

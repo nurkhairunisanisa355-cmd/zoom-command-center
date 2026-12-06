@@ -55,11 +55,12 @@
 
         footer { color: #9db4d6; text-align: center; font-size: .82rem; padding: 18px 0; border-top: 3px solid var(--emas); background: rgba(8,22,45,.85); }
     </style>
+        <link href="{{ asset('css/tema-3d.css') }}" rel="stylesheet">
 </head>
 <body>
 
     <div class="area-login">
-        <div class="kartu-login">
+        <div class="kartu-login" data-tilt="5">
             <div class="kepala-login">
                 <img src="{{ asset('images/logo-medan.png') }}" alt="Logo Pemerintah Kota Medan">
                 <h4>Login Admin</h4>
@@ -101,6 +102,6 @@
     <footer>
         &copy; {{ date('Y') }} Zoom Command Center &middot; Pemerintah Kota Medan
     </footer>
-
+    <script src="{{ asset('js/tilt-3d.js') }}"></script>
 </body>
 </html>

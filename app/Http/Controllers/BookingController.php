@@ -35,15 +35,15 @@ class BookingController extends Controller
 
         Booking::create($data);
 
-       return redirect()->route('booking.struk', $data['kode_booking']);
+       return redirect()->route('booking.tiket', $data['kode_booking']);
     }
 
-        public function struk($kode)
+        public function tiket($kode)
     {
         $booking = Booking::with('perangkatDaerah')
             ->where('kode_booking', $kode)
             ->firstOrFail();
 
-        return view('struk', compact('booking'));
+        return view('tiket', compact('booking'));
     }
 }

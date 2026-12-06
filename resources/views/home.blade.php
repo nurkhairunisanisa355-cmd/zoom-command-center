@@ -81,6 +81,7 @@
             .navbar-atas .merek strong { font-size: 1rem; }
         }
     </style>
+        <link href="{{ asset('css/tema-3d.css') }}" rel="stylesheet">
 </head>
 
 <body>
@@ -172,6 +173,7 @@
     <footer>
         &copy; {{ date('Y') }} Zoom Command Center &middot; Pemerintah Kota Medan
     </footer>
-
+    <script src="{{ asset('js/tilt-3d.js') }}"></script>
+    
 </body>
 </html>

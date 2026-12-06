@@ -99,6 +99,7 @@
             .topbar { padding: 16px 20px; }
         }
     </style>
+        <link href="{{ asset('css/tema-3d.css') }}" rel="stylesheet">
 </head>
 <body>
 <div class="d-flex layout">
@@ -157,5 +158,6 @@
     </div>
 
 </div>
+    <script src="{{ asset('js/tilt-3d.js') }}"></script>
 </body>
 </html>

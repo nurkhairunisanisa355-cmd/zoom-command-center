@@ -2,12 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Models\PerangkatDaerah;
 use Illuminate\Database\Seeder;
 
-class DatabaseSeeder extends Seeder
+class PerangkatDaerahSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(PerangkatDaerahSeeder::class);
+        $daftar = [
+            'Dinas Komunikasi dan Informatika',
+            'Dinas Pendidikan',
+            'Dinas Kesehatan',
+            'Badan Perencanaan Pembangunan Daerah',
+            'Sekretariat Daerah',
+        ];
+
+        // firstOrCreate: db:seed bisa dijalankan ulang tanpa menggandakan data
+        foreach ($daftar as $nama) {
+            PerangkatDaerah::firstOrCreate(['nama' => $nama]);
+        }
     }
 }

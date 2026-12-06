@@ -78,6 +78,7 @@
             .kartu-form { padding: 22px; }
         }
     </style>
+        <link href="{{ asset('css/tema-3d.css') }}" rel="stylesheet"> 
 </head>
 <body>
 
@@ -139,15 +140,31 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Jam Mulai</label>
-                    <input type="time" name="jam_mulai" class="form-control" value="{{ old('jam_mulai') }}" required>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Jam Selesai</label>
-                    <input type="time" name="jam_selesai" class="form-control" value="{{ old('jam_selesai') }}" required>
-                </div>
+                        <div class="row">
+                @foreach (['jam_mulai' => 'Jam Mulai', 'jam_selesai' => 'Jam Selesai'] as $nama => $label)
+                    @php
+                        $bagian = array_pad(explode(':', (string) old($nama, '')), 2, '');
+                    @endphp
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">{{ $label }} <small class="text-muted fw-normal">(24 jam)</small></label>
+                        <div class="input-group pilih-jam">
+                            <select class="form-select pilih-jam-j" required>
+                                <option value="">Jam</option>
+                                @for ($j = 0; $j < 24; $j++)
+                                    <option value="{{ sprintf('%02d', $j) }}" @selected($bagian[0] === sprintf('%02d', $j))>{{ sprintf('%02d', $j) }}</option>
+                                @endfor
+                            </select>
+                            <span class="input-group-text">:</span>
+                            <select class="form-select pilih-jam-m" required>
+                                <option value="">Menit</option>
+                                @for ($mnt = 0; $mnt < 60; $mnt += 5)
+                                    <option value="{{ sprintf('%02d', $mnt) }}" @selected($bagian[1] === sprintf('%02d', $mnt))>{{ sprintf('%02d', $mnt) }}</option>
+                                @endfor
+                            </select>
+                        </div>
+                        <input type="hidden" name="{{ $nama }}" value="{{ old($nama) }}">
+                    </div>
+                @endforeach
             </div>
 
             <div class="mb-3">
@@ -177,6 +194,18 @@
     <footer>
         &copy; {{ date('Y') }} Zoom Command Center &middot; Pemerintah Kota Medan
     </footer>
-
+    <script src="{{ asset('js/tilt-3d.js') }}"></script>
+        <script>
+        // Menggabungkan pilihan Jam + Menit menjadi satu nilai 24 jam, contoh 14:30
+        document.querySelectorAll('.pilih-jam').forEach(function (grup) {
+            var tersembunyi = grup.parentElement.querySelector('input[type=hidden]');
+            var jam = grup.querySelector('.pilih-jam-j');
+            var menit = grup.querySelector('.pilih-jam-m');
+            function gabung() { tersembunyi.value = (jam.value && menit.value) ? jam.value + ':' + menit.value : ''; }
+            jam.addEventListener('change', function () { if (jam.value && !menit.value) menit.value = '00'; gabung(); });
+            menit.addEventListener('change', gabung);
+            gabung();
+        });
+    </script>
 </body>
 </html>
